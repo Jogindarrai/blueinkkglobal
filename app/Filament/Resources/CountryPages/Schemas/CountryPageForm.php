@@ -330,7 +330,6 @@ class CountryPageForm
                 | Why Register Section
                 |--------------------------------------------------------------------------
                 */
-
                 Section::make('Why Register Section')
                     ->description(
                         'Manage the heading, introduction and list items for this section.'
@@ -343,6 +342,7 @@ class CountryPageForm
                             ->placeholder('Why Register a Trademark in Nepal?')
                             ->maxLength(255)
                             ->columnSpanFull(),
+
                         Textarea::make('why_register_subheading')
                             ->label('Subheading / Introduction')
                             ->placeholder(
@@ -354,13 +354,17 @@ class CountryPageForm
                         Repeater::make('why_register_items')
                             ->label('List Points')
                             ->schema([
-                                Textarea::make('text')
+                                RichEditor::make('text')
                                     ->label('List Point')
                                     ->placeholder(
-                                        'Growing consumer market with strong cultural and trade ties to India'
+                                        'Add the reason for registering a trademark...'
                                     )
-                                    ->rows(2)
-                                    ->maxLength(500)
+                                    ->toolbarButtons([
+                                        ['bold', 'italic', 'underline'],
+                                        ['bulletList', 'orderedList'],
+                                        ['link'],
+                                        ['undo', 'redo'],
+                                    ])
                                     ->columnSpanFull(),
                             ])
                             ->defaultItems(0)
@@ -371,8 +375,12 @@ class CountryPageForm
                             ->collapsible()
                             ->cloneable()
                             ->itemLabel(
-                                fn(array $state): ?string =>
-                                $state['text'] ?? 'New list point'
+                                fn(array $state): string =>
+                                filled($state['text'] ?? null)
+                                    ? str(strip_tags($state['text']))
+                                    ->limit(70)
+                                    ->toString()
+                                    : 'New list point'
                             )
                             ->columnSpanFull(),
                     ]),
@@ -453,31 +461,31 @@ class CountryPageForm
                     ]),
 
                 Section::make('Supplementary Content Section')
-                ->description(
-                    'Add supplementary headings, paragraphs, lists, tables and images to the country page.'
-                )
-                ->icon('heroicon-o-document-plus')
-                ->columnSpanFull()
-                ->schema([
-                    RichEditor::make('supplementary_content')
-                        ->label('Supplementary Content')
-                        ->placeholder(
-                            'Add supplementary headings, paragraphs, lists, tables and images...'
-                        )
-                        ->toolbarButtons([
-                            ['h2', 'h3', 'h4', 'h5', 'h6'],
-                            ['bold', 'italic', 'underline', 'strike'],
-                            ['bulletList', 'orderedList', 'blockquote'],
-                            ['link', 'table', 'attachFiles'],
-                            ['undo', 'redo'],
-                        ])
-                        ->fileAttachmentsDisk('public')
-                        ->fileAttachmentsDirectory(
-                            'country-pages/supplementary-content'
-                        )
-                        ->fileAttachmentsVisibility('public')
-                        ->columnSpanFull(),
-                ]),
+                    ->description(
+                        'Add supplementary headings, paragraphs, lists, tables and images to the country page.'
+                    )
+                    ->icon('heroicon-o-document-plus')
+                    ->columnSpanFull()
+                    ->schema([
+                        RichEditor::make('supplementary_content')
+                            ->label('Supplementary Content')
+                            ->placeholder(
+                                'Add supplementary headings, paragraphs, lists, tables and images...'
+                            )
+                            ->toolbarButtons([
+                                ['h2', 'h3', 'h4', 'h5', 'h6'],
+                                ['bold', 'italic', 'underline', 'strike'],
+                                ['bulletList', 'orderedList', 'blockquote'],
+                                ['link', 'table', 'attachFiles'],
+                                ['undo', 'redo'],
+                            ])
+                            ->fileAttachmentsDisk('public')
+                            ->fileAttachmentsDirectory(
+                                'country-pages/supplementary-content'
+                            )
+                            ->fileAttachmentsVisibility('public')
+                            ->columnSpanFull(),
+                    ]),
 
                 Section::make('Required Documents Section')
                     ->description(
@@ -582,14 +590,14 @@ class CountryPageForm
                                     ->columnSpanFull(),
 
                                 RichEditor::make('description')
-                                ->label('Step Description')
-                                ->placeholder('Enter the filing step description...')
-                                ->toolbarButtons([
-                                    ['bold', 'italic', 'underline'],
-                                    ['bulletList', 'orderedList'],
-                                    ['link', 'undo', 'redo'],
-                                ])
-                                ->columnSpanFull(),
+                                    ->label('Step Description')
+                                    ->placeholder('Enter the filing step description...')
+                                    ->toolbarButtons([
+                                        ['bold', 'italic', 'underline'],
+                                        ['bulletList', 'orderedList'],
+                                        ['link', 'undo', 'redo'],
+                                    ])
+                                    ->columnSpanFull(),
                             ])
                             ->itemLabel(
                                 fn(array $state): ?string =>

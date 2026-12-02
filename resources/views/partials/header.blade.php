@@ -128,6 +128,7 @@
         'popular_destinations' => 'Popular Destinations',
         'north_america' => 'North America',
         'europe' => 'Europe',
+        'middle_east' => 'Middle East',
     ];
 @endphp
 

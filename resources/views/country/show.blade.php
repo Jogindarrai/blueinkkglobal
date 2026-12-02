@@ -199,7 +199,7 @@
                                     <i class="bi bi-check-lg"></i>
                                 </span>
                                 <span>
-                                    {{ $item['text'] }}
+                                    {!! $item['text'] !!}
                                 </span>
                             </li>
                         @endforeach
