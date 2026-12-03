@@ -373,8 +373,8 @@
 
                     <p>
                         Write to us at
-                        <a href="mailto:global.ipr@blueinkk.com">
-                            global.ipr@blueinkk.com
+                        <a href="mailto:ipr@blueinkkglobal.com">
+                          ipr@blueinkkglobal.com
                         </a>
                         or fill out our Connect With Us form and our team will
                         guide you.

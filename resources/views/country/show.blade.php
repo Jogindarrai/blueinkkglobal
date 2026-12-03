@@ -144,8 +144,8 @@
                                     Have a mark you’d like to protect in
                                     {{ $country->country_name }}?
                                     Write to us at
-                                    <a href="mailto:global.ipr@blueinkk.com">
-                                        global.ipr@blueinkk.com
+                                    <a href="mailto:ipr@blueinkkglobal.com">
+                                        ipr@blueinkkglobal.com
                                     </a>
                                     or fill out our Connect With Us form and our
                                     team will get in touch.
@@ -344,8 +344,8 @@
                         <h3>Not sure which documents apply to your case?</h3>
                         <p>
                             Reach out to us at
-                            <a href="mailto:global.ipr@blueinkk.com">
-                                global.ipr@blueinkk.com
+                            <a href="mailto:ipr@blueinkkglobal.com">
+                                ipr@blueinkkglobal.com
                             </a>
                             or fill out our Connect With Us form, and we’ll guide you
                             through it.
