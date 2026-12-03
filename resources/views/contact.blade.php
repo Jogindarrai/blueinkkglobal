@@ -125,8 +125,8 @@
                             <div>
                                 <small>Email Address</small>
 
-                                <a href="mailto:global.ipr@blueinkk.com">
-                                    global.ipr@blueinkk.com
+                                <a href="mailto:ipr@blueinkkglobal.com">
+                                    ipr@blueinkkglobal.com
                                 </a>
                             </div>
 
