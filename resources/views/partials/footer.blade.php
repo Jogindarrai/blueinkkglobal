@@ -173,7 +173,7 @@
 
                         <li class="mb-3">
                             <i class="bi bi-envelope me-2"></i>
-                            global.ipr@blueinkk.com
+                           ipr@blueinkkglobal.com
                         </li>
 
                         <li>

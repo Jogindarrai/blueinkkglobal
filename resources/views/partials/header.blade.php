@@ -2,7 +2,7 @@
 <div class="header-top">
     <div class="container header-top-inner">
         <div class="header-top-left">
-            <a href="mailto:global.ipr@blueinkk.com">
+            <a href="mailto:ipr@blueinkkglobal.com">
                 <span class="top-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M4 4h16v16H4z" opacity="0"></path>
@@ -10,7 +10,7 @@
                         <path d="M3 7l9 6 9-6"></path>
                     </svg>
                 </span>
-                global.ipr@blueinkk.com
+                ipr@blueinkkglobal.com
             </a>
 
             <a href="tel:+91-9958000637">

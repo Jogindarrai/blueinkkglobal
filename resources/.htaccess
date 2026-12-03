@@ -1,0 +1,9 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Do not rewrite requests already sent to public
+    RewriteCond %{REQUEST_URI} !^/public/
+
+    # Send all requests and assets to Laravel public directory
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
