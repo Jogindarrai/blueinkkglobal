@@ -6,6 +6,9 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 import { Splide } from '@splidejs/splide';
 import { AutoScroll } from '@splidejs/splide-extension-auto-scroll';
 import '@splidejs/splide/css';
+import TomSelect from 'tom-select';
+import 'tom-select/dist/css/tom-select.bootstrap5.css';
+
 document.addEventListener('DOMContentLoaded', () => {
     const slider = document.querySelector('.clients-slider');
     if (!slider) return;
@@ -499,4 +502,26 @@ document.addEventListener('DOMContentLoaded', function () {
             },
         }).mount();
     }
+});
+document.addEventListener('DOMContentLoaded', () => {
+    document
+        .querySelectorAll('.searchable-country-select')
+        .forEach((selectElement) => {
+            if (selectElement.tomselect) {
+                return;
+            }
+
+            new TomSelect(selectElement, {
+                create: false,
+                allowEmptyOption: true,
+                placeholder: 'Search or select country...',
+                maxOptions: null,
+                closeAfterSelect: true,
+                searchField: ['text'],
+                sortField: {
+                    field: 'text',
+                    direction: 'asc',
+                },
+            });
+        });
 });

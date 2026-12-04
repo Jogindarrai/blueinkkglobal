@@ -174,11 +174,11 @@ public function submit(Request $request): RedirectResponse
             Rule::in($allowedCountries),
         ],
 
-        'service' => [
-            'nullable',
-            'string',
-            'max:255',
-        ],
+        // 'service' => [
+        //     'nullable',
+        //     'string',
+        //     'max:255',
+        // ],
 
         'message' => [
             'nullable',

@@ -108,48 +108,58 @@
                 @enderror
             </div>
 
-            {{-- Dynamic Country --}}
-            <div class="col-md-6">
-                <label
-                    for="contact-country"
-                    class="form-label">
-                    Country
-                    <span class="text-danger">*</span>
-                </label>
+@php
+    $currentFormLocation = $formLocation ?? 'page';
+    $countryFieldId = 'contact-country-' . $currentFormLocation;
+@endphp
 
-                <select
-                    id="contact-country"
-                    name="country"
-                    class="form-select @error('country') is-invalid @enderror"
-                    required>
-                    <option value="" disabled @selected(!old('country'))>
-                        Select country
-                    </option>
+{{-- Searchable Country --}}
+<div class="col-md-6">
+    <label
+        for="{{ $countryFieldId }}"
+        class="form-label"
+    >
+        Country
+        <span class="text-danger">*</span>
+    </label>
 
-                    @foreach($formCountries as $countryName)
-                    <option
-                        value="{{ $countryName }}"
-                        @selected(old('country')===$countryName)>
-                        {{ $countryName }}
-                    </option>
-                    @endforeach
+    <select
+        id="{{ $countryFieldId }}"
+        name="country"
+        class="form-select searchable-country-select
+            @error('country') is-invalid @enderror"
+        required
+    >
+        <option value="">
+            Search or select country
+        </option>
 
-                    <option
-                        value="Other"
-                        @selected(old('country')==='Other' )>
-                        Other
-                    </option>
-                </select>
+        @foreach($formCountries as $countryName)
+            <option
+                value="{{ $countryName }}"
+                @selected(old('country') === $countryName)
+            >
+                {{ $countryName }}
+            </option>
+        @endforeach
 
-                @error('country')
-                <div class="invalid-feedback">
-                    {{ $message }}
-                </div>
-                @enderror
-            </div>
+        <option
+            value="Other"
+            @selected(old('country') === 'Other')
+        >
+            Other
+        </option>
+    </select>
+
+    @error('country')
+        <div class="invalid-feedback d-block">
+            {{ $message }}
+        </div>
+    @enderror
+</div>
 
             {{-- Service Required --}}
-            <div class="col-12">
+            <!-- <div class="col-12">
                 <label
                     for="contact-service"
                     class="form-label">
@@ -161,7 +171,7 @@
                     id="contact-service"
                     name="service"
                     class="form-select @error('service') is-invalid @enderror"
-                    required>
+                    >
                     <option value="" disabled @selected(!old('service'))>
                         Select service
                     </option>
@@ -232,7 +242,7 @@
                     {{ $message }}
                 </div>
                 @enderror
-            </div>
+            </div> -->
 
             {{-- Your Requirement --}}
             <div class="col-12">

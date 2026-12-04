@@ -2176,7 +2176,7 @@
     "src": "node_modules/flag-icons/flags/4x3/zw.svg"
   },
   "resources/css/app.css": {
-    "file": "assets/app-rxirutUw.css",
+    "file": "assets/app-A85RGenG.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
@@ -2186,12 +2186,12 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-CNnpYuoB.js",
+    "file": "assets/app-BrQJ1oE2.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "css": [
-      "assets/app-CL8Kw1Wn.css"
+      "assets/app-BB5EfQxs.css"
     ],
     "assets": [
       "assets/bootstrap-icons-mSm7cUeB.woff2",

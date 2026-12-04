@@ -15,34 +15,50 @@ class LeadsTable
         return $table
             ->columns([
                 TextColumn::make('name')
-                    ->searchable(),
+                    ->label('Name')
+                    ->searchable()
+                    ->toggleable(),
+
                 TextColumn::make('email')
-                    ->label('Email address')
-                    ->searchable(),
+                    ->label('Email Address')
+                    ->searchable()
+                    ->toggleable(),
+
                 TextColumn::make('phone')
-                    ->searchable(),
+                    ->label('Phone')
+                    ->searchable()
+                    ->toggleable(),
+
                 TextColumn::make('country')
-                    ->searchable(),
+                    ->label('Country')
+                    ->searchable()
+                    ->toggleable(),
+
+                // Hidden by default but available in column settings.
                 TextColumn::make('service')
-                    ->searchable(),
+                    ->label('Service')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+
+                // Hidden by default but available in column settings.
                 TextColumn::make('source_page')
-                    ->searchable(),
-                TextColumn::make('status')
-                    ->searchable(),
-                TextColumn::make('assigned_to')
-                    ->searchable(),
-                TextColumn::make('ip_address')
-                    ->searchable(),
+                    ->label('Source Page')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+
                 TextColumn::make('created_at')
                     ->label('Received')
                     ->since()
                     ->timezone('Asia/Kolkata')
                     ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->toggleable(),
+
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->label('Updated At')
+                    ->dateTime('d M Y, h:i A')
+                    ->timezone('Asia/Kolkata')
                     ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->toggleable(),
             ])
             ->filters([
                 //

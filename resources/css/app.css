@@ -8088,3 +8088,37 @@ text-align:center;
         height: 68px;
     }
 }
+
+/* Searchable country dropdown */
+.ts-wrapper {
+    width: 100%;
+}
+
+.ts-wrapper .ts-control {
+    min-height: 48px;
+    padding: 11px 14px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: none;
+    font-size: 15px;
+}
+
+.ts-wrapper.focus .ts-control {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(33, 24, 111, 0.12);
+}
+
+.ts-dropdown {
+    z-index: 1065;
+    border-radius: 8px;
+}
+
+.ts-dropdown .option {
+    padding: 10px 14px;
+}
+
+.ts-dropdown .active {
+    color: #ffffff;
+    background: var(--primary);
+}

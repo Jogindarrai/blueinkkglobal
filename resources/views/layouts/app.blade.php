@@ -41,5 +41,71 @@
             });
         </script>
     @endif
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const modalElement = document.getElementById('enquiryModal');
+
+        if (
+            !modalElement ||
+            typeof bootstrap === 'undefined'
+        ) {
+            return;
+        }
+
+        // Each page gets its own session key.
+        const popupStorageKey =
+            'enquiry_popup_shown_' + window.location.pathname;
+
+        let popupOpened = sessionStorage.getItem(popupStorageKey) === 'true';
+
+        function openEnquiryPopup() {
+            if (popupOpened) {
+                return;
+            }
+
+            popupOpened = true;
+            sessionStorage.setItem(popupStorageKey, 'true');
+
+            const enquiryModal =
+                bootstrap.Modal.getOrCreateInstance(modalElement);
+
+            enquiryModal.show();
+
+            window.removeEventListener('scroll', handlePageScroll);
+        }
+
+        function handlePageScroll() {
+            const documentHeight =
+                document.documentElement.scrollHeight -
+                window.innerHeight;
+
+            if (documentHeight <= 0) {
+                return;
+            }
+
+            const scrollPercentage =
+                (window.scrollY / documentHeight) * 100;
+
+            // Open the popup after the user scrolls 30% of the page.
+            if (scrollPercentage >= 30) {
+                openEnquiryPopup();
+            }
+        }
+
+        // If the user opens the popup manually, prevent auto-opening again.
+        modalElement.addEventListener('shown.bs.modal', function () {
+            popupOpened = true;
+            sessionStorage.setItem(popupStorageKey, 'true');
+
+            window.removeEventListener('scroll', handlePageScroll);
+        });
+
+        if (!popupOpened) {
+            window.addEventListener('scroll', handlePageScroll, {
+                passive: true
+            });
+        }
+    });
+</script>
 </body>
 </html>
