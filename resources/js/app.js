@@ -460,3 +460,43 @@ if (document.readyState === 'loading') {
 } else {
     initializeCountrySearchComponents();
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+    const countrySlider = document.querySelector(
+        '.country-flags-slider'
+    );
+
+    if (
+        countrySlider &&
+        typeof Splide !== 'undefined'
+    ) {
+        new Splide(countrySlider, {
+            type: 'loop',
+            perPage: 6,
+            perMove: 1,
+            gap: '18px',
+            autoplay: true,
+            interval: 2500,
+            pauseOnHover: true,
+            pauseOnFocus: true,
+            arrows: false,
+            pagination: true,
+            speed: 700,
+            breakpoints: {
+                1199: {
+                    perPage: 5,
+                },
+                991: {
+                    perPage: 4,
+                },
+                767: {
+                    perPage: 3,
+                },
+                575: {
+                    perPage: 2,
+                    gap: '12px',
+                },
+            },
+        }).mount();
+    }
+});

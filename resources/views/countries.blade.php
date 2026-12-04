@@ -59,6 +59,102 @@
         </div>
     </div>
 </section>
+
+{{-- =========================================================
+     COUNTRY FLAG SLIDER SECTION START
+========================================================= --}}
+
+@if($countries->isNotEmpty())
+    <section class="country-slider-section">
+        <div class="container">
+
+            {{-- Section heading --}}
+            <div class="country-slider-header">
+                <!-- <span class="country-slider-label">
+                    Global Trademark Services
+                </span>
+
+                <h2>
+                    Explore Trademark Registration by Country
+                </h2> -->
+
+                <p>
+                    Select a country to view its trademark registration
+                    requirements, procedures, fees and timelines.
+                </p>
+            </div>
+
+            {{-- Country slider --}}
+            <div
+                class="splide country-flags-slider"
+                aria-label="Trademark registration countries"
+            >
+                <div class="splide__track">
+                    <ul class="splide__list">
+
+                        @foreach($countries as $country)
+                            <li class="splide__slide">
+                                <a
+                                    href="{{ route('country.show', [
+                                        'slug' => $country->slug,
+                                    ]) }}"
+                                    class="country-slider-card"
+                                >
+                                    {{-- Country flag or globe fallback --}}
+                                    <span class="country-slider-flag-wrapper">
+                                        @if(filled($country->country_flag))
+                                            <span
+                                                class="fi fi-{{ strtolower($country->country_flag) }} country-slider-flag"
+                                                role="img"
+                                                aria-label="{{ $country->country_name }} flag"
+                                            ></span>
+                                        @else
+                                            <span
+                                                class="country-slider-fallback"
+                                                role="img"
+                                                aria-label="{{ $country->country_name }} icon"
+                                            >
+                                                <i class="bi bi-globe2"></i>
+                                            </span>
+                                        @endif
+                                    </span>
+
+                                    {{-- Country name --}}
+                                    <strong>
+                                        {{ $country->country_name }}
+                                    </strong>
+
+                                    <small>
+                                        Trademark Registration
+                                    </small>
+                                </a>
+                            </li>
+                        @endforeach
+
+                    </ul>
+                </div>
+            </div>
+
+            {{-- View all countries button --}}
+            <!-- <div class="country-slider-action">
+                <a
+                    href="{{ route('trademark.countries') }}"
+                    class="country-slider-view-all"
+                >
+                    View All Countries
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div> -->
+
+        </div>
+    </section>
+@endif
+
+
+
+{{-- =========================================================
+     COUNTRY FLAG SLIDER SECTION END
+========================================================= --}}
 {{-- =========================================================
      COUNTRY DIRECTORY
 ========================================================= --}}
@@ -113,16 +209,27 @@
                 data-region="{{ $country->menu_region }}">
                 <a
                     href="{{ route('country.show', [
-                            'slug' => $country->slug
-                        ]) }}"
+                    'slug' => $country->slug,
+                ]) }}"
                     class="country-directory-card">
+                    {{-- Country flag or fallback globe icon --}}
                     <span class="country-directory-flag">
+                        @if(filled($country->country_flag))
                         <span
                             class="fi fi-{{ strtolower($country->country_flag) }} country-flag"
                             role="img"
                             aria-label="{{ $country->country_name }} flag"></span>
+                        @else
+                        <span
+                            class="country-flag-fallback"
+                            role="img"
+                            aria-label="{{ $country->country_name }} icon">
+                            <i class="bi bi-globe2"></i>
+                        </span>
+                        @endif
                     </span>
 
+                    {{-- Country information --}}
                     <span class="country-directory-content">
                         <strong>
                             {{ $country->country_name }}
@@ -133,6 +240,7 @@
                         </small>
                     </span>
 
+                    {{-- Card arrow --}}
                     <span class="country-directory-arrow">
                         <i class="bi bi-arrow-right"></i>
                     </span>
@@ -210,87 +318,87 @@
     </div>
 </section>
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    const searchInput = document.getElementById('heroCountrySearch');
-    const filterButtons = document.querySelectorAll('.country-filter-btn');
-    const countryColumns = document.querySelectorAll('.country-column');
-    const visibleCount = document.getElementById('visibleCountryCount');
-    const visibleLabel = document.getElementById('visibleCountryLabel');
-    const emptyState = document.getElementById('countriesEmptyState');
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('heroCountrySearch');
+        const filterButtons = document.querySelectorAll('.country-filter-btn');
+        const countryColumns = document.querySelectorAll('.country-column');
+        const visibleCount = document.getElementById('visibleCountryCount');
+        const visibleLabel = document.getElementById('visibleCountryLabel');
+        const emptyState = document.getElementById('countriesEmptyState');
 
-    let selectedRegion = 'all';
+        let selectedRegion = 'all';
 
-    function filterCountries() {
-        const searchValue = searchInput
-            ? searchInput.value.trim().toLowerCase()
-            : '';
+        function filterCountries() {
+            const searchValue = searchInput ?
+                searchInput.value.trim().toLowerCase() :
+                '';
 
-        let count = 0;
+            let count = 0;
 
-        countryColumns.forEach(function (column) {
-            const countryName = (
-                column.dataset.name || ''
-            ).toLowerCase();
+            countryColumns.forEach(function(column) {
+                const countryName = (
+                    column.dataset.name || ''
+                ).toLowerCase();
 
-            const countryRegion = (
-                column.dataset.region || ''
-            ).toLowerCase();
+                const countryRegion = (
+                    column.dataset.region || ''
+                ).toLowerCase();
 
-            const matchesSearch =
-                searchValue === '' ||
-                countryName.includes(searchValue);
+                const matchesSearch =
+                    searchValue === '' ||
+                    countryName.includes(searchValue);
 
-            const matchesRegion =
-                selectedRegion === 'all' ||
-                countryRegion === selectedRegion;
+                const matchesRegion =
+                    selectedRegion === 'all' ||
+                    countryRegion === selectedRegion;
 
-            const shouldShow = matchesSearch && matchesRegion;
+                const shouldShow = matchesSearch && matchesRegion;
 
-            column.hidden = !shouldShow;
+                column.hidden = !shouldShow;
 
-            if (shouldShow) {
-                count++;
-            }
-        });
-
-        if (visibleCount) {
-            visibleCount.textContent = count;
-        }
-
-        if (visibleLabel) {
-            visibleLabel.textContent =
-                count === 1 ? 'country' : 'countries';
-        }
-
-        if (emptyState) {
-            emptyState.hidden = count !== 0;
-        }
-    }
-
-    filterButtons.forEach(function (button) {
-        button.addEventListener('click', function () {
-            selectedRegion = (
-                button.dataset.region || 'all'
-            ).toLowerCase();
-
-            filterButtons.forEach(function (item) {
-                item.classList.remove('active');
-                item.setAttribute('aria-pressed', 'false');
+                if (shouldShow) {
+                    count++;
+                }
             });
 
-            button.classList.add('active');
-            button.setAttribute('aria-pressed', 'true');
+            if (visibleCount) {
+                visibleCount.textContent = count;
+            }
 
-            filterCountries();
+            if (visibleLabel) {
+                visibleLabel.textContent =
+                    count === 1 ? 'country' : 'countries';
+            }
+
+            if (emptyState) {
+                emptyState.hidden = count !== 0;
+            }
+        }
+
+        filterButtons.forEach(function(button) {
+            button.addEventListener('click', function() {
+                selectedRegion = (
+                    button.dataset.region || 'all'
+                ).toLowerCase();
+
+                filterButtons.forEach(function(item) {
+                    item.classList.remove('active');
+                    item.setAttribute('aria-pressed', 'false');
+                });
+
+                button.classList.add('active');
+                button.setAttribute('aria-pressed', 'true');
+
+                filterCountries();
+            });
         });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', filterCountries);
+            searchInput.addEventListener('search', filterCountries);
+        }
+
+        filterCountries();
     });
-
-    if (searchInput) {
-        searchInput.addEventListener('input', filterCountries);
-        searchInput.addEventListener('search', filterCountries);
-    }
-
-    filterCountries();
-});
 </script>
 @endsection

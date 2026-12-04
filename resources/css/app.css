@@ -7878,3 +7878,213 @@ text-align:center;
     padding:40px 0;
     background: #ffffff;
 }
+/* =========================================================
+   COUNTRY FLAG SLIDER
+========================================================= */
+
+.country-slider-section {
+    padding: 75px 0;
+    overflow: hidden;
+    background: #f8f8fc;
+}
+
+.country-slider-header {
+    max-width: 760px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.country-slider-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #21186f;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.country-slider-header h2 {
+    margin: 0 0 14px;
+    color: var(--text);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.country-slider-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Country card */
+.country-slider-card {
+    display: flex;
+    min-height: 190px;
+    padding: 24px 15px;
+    border: 1px solid #e7e5f1;
+    border-radius: 16px;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+    background: #ffffff;
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.country-slider-card:hover {
+    border-color: rgba(33, 24, 111, 0.25);
+    color: inherit;
+    box-shadow: 0 14px 35px rgba(33, 24, 111, 0.12);
+    transform: translateY(-5px);
+}
+
+/* Flag container */
+.country-slider-flag-wrapper {
+    display: flex;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 17px;
+    border: 6px solid #f3f2fa;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+/* Country flag */
+.country-slider-flag {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-position: center;
+    background-size: cover;
+}
+
+/* Fallback globe */
+.country-slider-fallback {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 28px;
+    background: linear-gradient(135deg, #21186f, #4436b5);
+}
+
+.country-slider-fallback i {
+    line-height: 1;
+}
+
+/* Country name */
+.country-slider-card strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.country-slider-card small {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Slider arrows */
+.country-flags-slider .splide__arrow {
+    width: 42px;
+    height: 42px;
+    color: #ffffff;
+    background: #21186f;
+    opacity: 1;
+}
+
+.country-flags-slider .splide__arrow svg {
+    fill: #ffffff;
+}
+
+.country-flags-slider .splide__arrow:disabled {
+    opacity: 0.4;
+}
+
+/* Slider pagination */
+.country-flags-slider .splide__pagination {
+    position: relative;
+    bottom: auto;
+    margin-top: 28px;
+}
+
+.country-flags-slider .splide__pagination__page {
+    width: 8px;
+    height: 8px;
+    margin: 4px;
+    background: #c8c4dd;
+    opacity: 1;
+}
+
+.country-flags-slider .splide__pagination__page.is-active {
+    width: 22px;
+    border-radius: 10px;
+    background: #21186f;
+    transform: none;
+}
+
+/* View all button */
+.country-slider-action {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.country-slider-view-all {
+    display: inline-flex;
+    padding: 13px 22px;
+    border-radius: 9px;
+    align-items: center;
+    gap: 9px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    background: #21186f;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.country-slider-view-all:hover {
+    color: #ffffff;
+    background: #342898;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 767.98px) {
+    .country-slider-section {
+        padding: 55px 0;
+    }
+
+    .country-slider-header {
+        margin-bottom: 30px;
+    }
+
+    .country-slider-card {
+        min-height: 175px;
+    }
+
+    .country-slider-flag-wrapper {
+        width: 68px;
+        height: 68px;
+    }
+}

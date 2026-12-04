@@ -121,53 +121,66 @@
                                     </a>
 
                                 </div>
+{{-- =========================================================
+     FLAT COUNTRY MEGA MENU
+========================================================= --}}
 
 @php
-    $menuGroups = [
-        'asia_pacific' => 'Asia Pacific',
-        'popular_destinations' => 'Popular Destinations',
-        'north_america' => 'North America',
-        'europe' => 'Europe',
-        'middle_east' => 'Middle East',
-    ];
+    /*
+    |--------------------------------------------------------------------------
+    | Prepare a Single Country List
+    |--------------------------------------------------------------------------
+    | Combine all regions and popular destinations into one list.
+    | Duplicate countries are removed using their database ID.
+    */
+    $allMenuCountries = $countriesByRegion
+        ->flatten(1)
+        ->merge($popularCountries)
+        ->unique('id')
+        ->sortBy('menu_order')
+        ->values();
 @endphp
 
-<div class="row g-0">
+@if($allMenuCountries->isNotEmpty())
+    <div class="row g-0">
 
-    @foreach($menuGroups as $regionKey => $regionLabel)
-        @php
-            $countries = $regionKey === 'popular_destinations'
-                ? $popularCountries
-                : $countriesByRegion->get($regionKey, collect());
-        @endphp
-
-        @if($countries->isNotEmpty())
-            <div class="col-lg-3 col-md-6">
-                <div class="country-group">
-
-                    <h4>{{ $regionLabel }}</h4>
-
-                    @foreach($countries as $country)
-                        <a
-                            href="{{ route('country.show', $country->slug) }}"
-                            class="mega-link"
+        @foreach($allMenuCountries as $country)
+            <div class="col-lg-3 col-md-6 col-12">
+                <a
+                    href="{{ route('country.show', [
+                        'slug' => $country->slug,
+                    ]) }}"
+                    class="mega-link"
+                >
+                   {{-- Country flag or fallback icon --}}
+                    @if(filled($country->country_flag))
+                        <span
+                            class="fi fi-{{ strtolower($country->country_flag) }} mega-country-flag"
+                            role="img"
+                            aria-label="{{ $country->country_name }} flag"
+                        ></span>
+                    @else
+                        <span
+                            class="mega-country-flag-fallback"
+                            role="img"
+                            aria-label="{{ $country->country_name }} icon"
                         >
-                            @if(filled($country->country_flag))
-                                <span
-                                    class="fi fi-{{ strtolower($country->country_flag) }}"
-                                ></span>
-                            @endif
+                            <i class="bi bi-globe2"></i>
+                        </span>
+                    @endif
 
-                            {{ $country->country_name }}
-                        </a>
-                    @endforeach
-
-                </div>
+                    {{-- Country name --}}
+                    <span>
+                        {{ $country->country_name }}
+                    </span>
+                </a>
             </div>
-        @endif
-    @endforeach
+        @endforeach
 
-</div>
+    </div>
+@endif
+
+{{-- ================ END FLAT COUNTRY MEGA MENU ================ --}}
 
                             </div>
                         </div>
