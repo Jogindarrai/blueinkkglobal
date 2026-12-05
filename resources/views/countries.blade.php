@@ -32,23 +32,22 @@
                     timelines, renewal rules and local agent requirements.
                 </p>
 
-                        {{-- Highlighted country search --}}
-        <div class="countries-hero-search">
-            <x-country-search input-id="heroCountrySearch" />
+                {{-- Highlighted country search --}}
+                <div class="countries-hero-search">
+                    <x-country-search input-id="heroCountrySearch" />
 
-        </div>
+                </div>
 
             </div>
             {{-- Country count --}}
             <div class="col-lg-4">
-
                 {{-- =========================================================
      HERO RIGHT SIDE — CTA + COUNTRY COUNT
 ========================================================= --}}
 
                 <div class="countries-hero-sidebar">
 
-                      {{-- Countries available card --}}
+                    {{-- Countries available card --}}
                     <div class="countries-available-card">
 
                         <span class="countries-available-icon">
@@ -75,7 +74,6 @@
 
                     {{-- Vertical consultation CTA --}}
                     <div class="country-consultation-card">
-
                         {{-- Decorative background --}}
                         <span class="consultation-shape consultation-shape-one"></span>
                         <span class="consultation-shape consultation-shape-two"></span>
@@ -128,25 +126,51 @@
 
     </div>
 </section>
-
 {{-- =========================================================
      COUNTRY FLAG SLIDER SECTION START
 ========================================================= --}}
 
-@if($countries->isNotEmpty())
+@php
+    /*
+    |--------------------------------------------------------------------------
+    | Keep India First
+    |--------------------------------------------------------------------------
+    | India appears first. Remaining countries follow alphabetically.
+    */
+    $sliderCountries = collect($countries)
+        ->sort(function ($firstCountry, $secondCountry) {
+            $firstIsIndia = strcasecmp(
+                trim($firstCountry->country_name),
+                'India'
+            ) === 0;
+
+            $secondIsIndia = strcasecmp(
+                trim($secondCountry->country_name),
+                'India'
+            ) === 0;
+
+            if ($firstIsIndia && ! $secondIsIndia) {
+                return -1;
+            }
+
+            if (! $firstIsIndia && $secondIsIndia) {
+                return 1;
+            }
+
+            return strcasecmp(
+                $firstCountry->country_name,
+                $secondCountry->country_name
+            );
+        })
+        ->values();
+@endphp
+
+@if($sliderCountries->isNotEmpty())
 <section class="country-slider-section">
     <div class="container">
 
-        {{-- Section heading --}}
+        {{-- Section description --}}
         <div class="country-slider-header">
-            <!-- <span class="country-slider-label">
-                    Global Trademark Services
-                </span>
-
-                <h2>
-                    Explore Trademark Registration by Country
-                </h2> -->
-
             <p>
                 Select a country to view its trademark registration
                 requirements, procedures, fees and timelines.
@@ -157,65 +181,59 @@
         <div
             class="splide country-flags-slider"
             aria-label="Trademark registration countries">
+
             <div class="splide__track">
                 <ul class="splide__list">
 
-                    @foreach($countries as $country)
-                    <li class="splide__slide">
-                        <a
-                            href="{{ route('country.show', [
-                                        'slug' => $country->slug,
-                                    ]) }}"
-                            class="country-slider-card">
-                            {{-- Country flag or globe fallback --}}
-                            <span class="country-slider-flag-wrapper">
-                                @if(filled($country->country_flag))
-                                <span
-                                    class="fi fi-{{ strtolower($country->country_flag) }} country-slider-flag"
-                                    role="img"
-                                    aria-label="{{ $country->country_name }} flag"></span>
-                                @else
-                                <span
-                                    class="country-slider-fallback"
-                                    role="img"
-                                    aria-label="{{ $country->country_name }} icon">
-                                    <i class="bi bi-globe2"></i>
+                    @foreach($sliderCountries as $country)
+                        <li class="splide__slide">
+                            <a
+                                href="{{ route('country.show', [
+                                    'slug' => $country->slug,
+                                ]) }}"
+                                class="country-slider-card">
+
+                                {{-- Country flag or globe fallback --}}
+                                <span class="country-slider-flag-wrapper">
+                                    @if(filled($country->country_flag))
+                                        <span
+                                            class="fi fi-{{ strtolower($country->country_flag) }} country-slider-flag"
+                                            role="img"
+                                            aria-label="{{ $country->country_name }} flag">
+                                        </span>
+                                    @else
+                                        <span
+                                            class="country-slider-fallback"
+                                            role="img"
+                                            aria-label="{{ $country->country_name }} icon">
+                                            <i class="bi bi-globe2"></i>
+                                        </span>
+                                    @endif
                                 </span>
-                                @endif
-                            </span>
 
-                            {{-- Country name --}}
-                            <strong>
-                                {{ $country->country_name }}
-                            </strong>
+                                {{-- Country name --}}
+                                <strong>
+                                    {{ $country->country_name }}
+                                </strong>
 
-                            <small>
-                                Trademark Registration
-                            </small>
-                        </a>
-                    </li>
+                                <small>
+                                    Trademark Registration
+                                </small>
+                            </a>
+                        </li>
                     @endforeach
 
                 </ul>
             </div>
         </div>
 
-        {{-- View all countries button --}}
-        <!-- <div class="country-slider-action">
-                <a
-                    href="{{ route('trademark.countries') }}"
-                    class="country-slider-view-all"
-                >
-                    View All Countries
-                    <i class="bi bi-arrow-right"></i>
-                </a>
-            </div> -->
-
     </div>
 </section>
 @endif
 
-
+{{-- =========================================================
+     COUNTRY FLAG SLIDER SECTION END
+========================================================= --}}
 
 {{-- =========================================================
      COUNTRY FLAG SLIDER SECTION END
@@ -223,6 +241,43 @@
 {{-- =========================================================
      COUNTRY DIRECTORY
 ========================================================= --}}
+
+@php
+    /*
+    |--------------------------------------------------------------------------
+    | Keep India First
+    |--------------------------------------------------------------------------
+    | India will always appear first. Remaining countries will be sorted
+    | alphabetically by country name.
+    */
+    $sortedCountries = collect($countries)
+        ->sort(function ($firstCountry, $secondCountry) {
+            $firstIsIndia = strcasecmp(
+                trim($firstCountry->country_name),
+                'India'
+            ) === 0;
+
+            $secondIsIndia = strcasecmp(
+                trim($secondCountry->country_name),
+                'India'
+            ) === 0;
+
+            if ($firstIsIndia && ! $secondIsIndia) {
+                return -1;
+            }
+
+            if (! $firstIsIndia && $secondIsIndia) {
+                return 1;
+            }
+
+            return strcasecmp(
+                $firstCountry->country_name,
+                $secondCountry->country_name
+            );
+        })
+        ->values();
+@endphp
+
 <section class="countries-directory-section">
     <div class="container">
 
@@ -230,6 +285,7 @@
         <div
             class="country-region-filters"
             aria-label="Filter countries by region">
+
             <button
                 type="button"
                 class="country-filter-btn active"
@@ -239,13 +295,13 @@
             </button>
 
             @foreach($regions as $regionKey => $regionLabel)
-            <button
-                type="button"
-                class="country-filter-btn"
-                data-region="{{ $regionKey }}"
-                aria-pressed="false">
-                {{ $regionLabel }}
-            </button>
+                <button
+                    type="button"
+                    class="country-filter-btn"
+                    data-region="{{ $regionKey }}"
+                    aria-pressed="false">
+                    {{ $regionLabel }}
+                </button>
             @endforeach
         </div>
 
@@ -255,11 +311,11 @@
                 Showing
 
                 <strong id="visibleCountryCount">
-                    {{ count($countries) }}
+                    {{ $sortedCountries->count() }}
                 </strong>
 
                 <span id="visibleCountryLabel">
-                    {{ count($countries) === 1 ? 'country' : 'countries' }}
+                    {{ $sortedCountries->count() === 1 ? 'country' : 'countries' }}
                 </span>
             </p>
         </div>
@@ -267,52 +323,49 @@
         {{-- Country cards --}}
         <div class="row g-3" id="countriesGrid">
 
-            @foreach($countries as $country)
-            <div
-                class="col-xl-3 col-lg-4 col-md-6 country-column"
-                data-name="{{ strtolower($country->country_name) }}"
-                data-region="{{ $country->menu_region }}">
-                <a
-                    href="{{ route('country.show', [
-                    'slug' => $country->slug,
-                ]) }}"
-                    class="country-directory-card">
-                    {{-- Country flag or fallback globe icon --}}
-                    <span class="country-directory-flag">
-                        @if(filled($country->country_flag))
-                        <span
-                            class="fi fi-{{ strtolower($country->country_flag) }} country-flag"
-                            role="img"
-                            aria-label="{{ $country->country_name }} flag"></span>
-                        @else
-                        <span
-                            class="country-flag-fallback"
-                            role="img"
-                            aria-label="{{ $country->country_name }} icon">
-                            <i class="bi bi-globe2"></i>
+            @foreach($sortedCountries as $country)
+                <div
+                    class="col-xl-3 col-lg-4 col-md-6 country-column"
+                    data-name="{{ strtolower($country->country_name) }}"
+                    data-region="{{ $country->menu_region }}">
+
+                    <a
+                        href="{{ route('country.show', [
+                            'slug' => $country->slug,
+                        ]) }}"
+                        class="country-directory-card">
+
+                        {{-- Country flag or fallback globe --}}
+                        <span class="country-directory-flag">
+                            @if(filled($country->country_flag))
+                                <span
+                                    class="fi fi-{{ strtolower($country->country_flag) }} country-flag"
+                                    role="img"
+                                    aria-label="{{ $country->country_name }} flag">
+                                </span>
+                            @else
+                                <span
+                                    class="country-flag-fallback"
+                                    role="img"
+                                    aria-label="{{ $country->country_name }} icon">
+                                    <i class="bi bi-globe2"></i>
+                                </span>
+                            @endif
                         </span>
-                        @endif
-                    </span>
 
-                    {{-- Country information --}}
-                    <span class="country-directory-content">
-                        <strong>
-                            {{ $country->country_name }}
-                        </strong>
+                        {{-- Country information --}}
+                        <span class="country-directory-content">
+                            <strong>{{ $country->country_name }}</strong>
+                            <small>Trademark Registration</small>
+                        </span>
 
-                        <small>
-                            Trademark Registration
-                        </small>
-                    </span>
-
-                    {{-- Card arrow --}}
-                    <span class="country-directory-arrow">
-                        <i class="bi bi-arrow-right"></i>
-                    </span>
-                </a>
-            </div>
+                        {{-- Card arrow --}}
+                        <span class="country-directory-arrow">
+                            <i class="bi bi-arrow-right"></i>
+                        </span>
+                    </a>
+                </div>
             @endforeach
-
         </div>
 
         {{-- Empty result --}}
@@ -320,6 +373,7 @@
             class="countries-empty-state"
             id="countriesEmptyState"
             hidden>
+
             <span>
                 <i class="bi bi-search"></i>
             </span>
@@ -333,13 +387,11 @@
 
     </div>
 </section>
-
 {{-- =========================================================
      FINAL CTA
 ========================================================= --}}
 <section class="countries-cta-section">
     <div class="container">
-
         <div class="countries-cta">
 
             <div class="countries-cta-content">
