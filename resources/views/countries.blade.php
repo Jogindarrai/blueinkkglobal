@@ -31,32 +31,101 @@
                     requirements, filing procedures, government fees,
                     timelines, renewal rules and local agent requirements.
                 </p>
-            </div>
-            {{-- Country count --}}
-            <div class="col-lg-4">
-                <div class="countries-summary-card">
-                    <span class="countries-summary-icon">
-                        <i class="bi bi-globe2"></i>
-                    </span>
-                    <div>
-                        <strong> {{ count($countries) }} </strong>
-                        <span>
-                            {{ count($countries) === 1
-                                ? 'Country Available'
-                                : 'Countries Available' }}
-                        </span>
-                        <small>
-                            Country-specific trademark filing support
-                        </small>
-                    </div>
-                </div>
-            </div>
-        </div>
-        {{-- Highlighted country search --}}
+
+                        {{-- Highlighted country search --}}
         <div class="countries-hero-search">
             <x-country-search input-id="heroCountrySearch" />
 
         </div>
+
+            </div>
+            {{-- Country count --}}
+            <div class="col-lg-4">
+
+                {{-- =========================================================
+     HERO RIGHT SIDE — CTA + COUNTRY COUNT
+========================================================= --}}
+
+                <div class="countries-hero-sidebar">
+
+                      {{-- Countries available card --}}
+                    <div class="countries-available-card">
+
+                        <span class="countries-available-icon">
+                            <i class="bi bi-globe2"></i>
+                        </span>
+
+                        <div class="countries-available-content">
+
+                            <strong>
+                                {{ $countries->count() }}
+                            </strong>
+
+                            <h4>
+                                Countries Available
+                            </h4>
+
+                            <p>
+                                Country-specific trademark filing support
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    {{-- Vertical consultation CTA --}}
+                    <div class="country-consultation-card">
+
+                        {{-- Decorative background --}}
+                        <span class="consultation-shape consultation-shape-one"></span>
+                        <span class="consultation-shape consultation-shape-two"></span>
+
+                        <div class="consultation-card-content">
+
+                            {{-- Illustration --}}
+                            <div class="consultation-image">
+                                <img
+                                    src="{{ asset('images/country-consultation.webp') }}"
+                                    alt="Global trademark consultation">
+                            </div>
+
+                            <span class="consultation-label">
+                                Need Assistance?
+                            </span>
+
+                            <h3>
+                                Not Sure Where to Register Your Trademark?
+                            </h3>
+
+                            <p>
+                                Speak with our IP professionals for country-specific trademark
+                                filing guidance.
+                            </p>
+
+                            <button
+                                type="button"
+                                class="consultation-cta-button"
+                                data-bs-toggle="modal"
+                                data-bs-target="#enquiryModal">
+                                Talk to an IP Expert
+
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+                {{-- =========================================================
+     HERO RIGHT SIDE END
+========================================================= --}}
+            </div>
+        </div>
+
     </div>
 </section>
 
@@ -65,12 +134,12 @@
 ========================================================= --}}
 
 @if($countries->isNotEmpty())
-    <section class="country-slider-section">
-        <div class="container">
+<section class="country-slider-section">
+    <div class="container">
 
-            {{-- Section heading --}}
-            <div class="country-slider-header">
-                <!-- <span class="country-slider-label">
+        {{-- Section heading --}}
+        <div class="country-slider-header">
+            <!-- <span class="country-slider-label">
                     Global Trademark Services
                 </span>
 
@@ -78,65 +147,61 @@
                     Explore Trademark Registration by Country
                 </h2> -->
 
-                <p>
-                    Select a country to view its trademark registration
-                    requirements, procedures, fees and timelines.
-                </p>
-            </div>
+            <p>
+                Select a country to view its trademark registration
+                requirements, procedures, fees and timelines.
+            </p>
+        </div>
 
-            {{-- Country slider --}}
-            <div
-                class="splide country-flags-slider"
-                aria-label="Trademark registration countries"
-            >
-                <div class="splide__track">
-                    <ul class="splide__list">
+        {{-- Country slider --}}
+        <div
+            class="splide country-flags-slider"
+            aria-label="Trademark registration countries">
+            <div class="splide__track">
+                <ul class="splide__list">
 
-                        @foreach($countries as $country)
-                            <li class="splide__slide">
-                                <a
-                                    href="{{ route('country.show', [
+                    @foreach($countries as $country)
+                    <li class="splide__slide">
+                        <a
+                            href="{{ route('country.show', [
                                         'slug' => $country->slug,
                                     ]) }}"
-                                    class="country-slider-card"
-                                >
-                                    {{-- Country flag or globe fallback --}}
-                                    <span class="country-slider-flag-wrapper">
-                                        @if(filled($country->country_flag))
-                                            <span
-                                                class="fi fi-{{ strtolower($country->country_flag) }} country-slider-flag"
-                                                role="img"
-                                                aria-label="{{ $country->country_name }} flag"
-                                            ></span>
-                                        @else
-                                            <span
-                                                class="country-slider-fallback"
-                                                role="img"
-                                                aria-label="{{ $country->country_name }} icon"
-                                            >
-                                                <i class="bi bi-globe2"></i>
-                                            </span>
-                                        @endif
-                                    </span>
+                            class="country-slider-card">
+                            {{-- Country flag or globe fallback --}}
+                            <span class="country-slider-flag-wrapper">
+                                @if(filled($country->country_flag))
+                                <span
+                                    class="fi fi-{{ strtolower($country->country_flag) }} country-slider-flag"
+                                    role="img"
+                                    aria-label="{{ $country->country_name }} flag"></span>
+                                @else
+                                <span
+                                    class="country-slider-fallback"
+                                    role="img"
+                                    aria-label="{{ $country->country_name }} icon">
+                                    <i class="bi bi-globe2"></i>
+                                </span>
+                                @endif
+                            </span>
 
-                                    {{-- Country name --}}
-                                    <strong>
-                                        {{ $country->country_name }}
-                                    </strong>
+                            {{-- Country name --}}
+                            <strong>
+                                {{ $country->country_name }}
+                            </strong>
 
-                                    <small>
-                                        Trademark Registration
-                                    </small>
-                                </a>
-                            </li>
-                        @endforeach
+                            <small>
+                                Trademark Registration
+                            </small>
+                        </a>
+                    </li>
+                    @endforeach
 
-                    </ul>
-                </div>
+                </ul>
             </div>
+        </div>
 
-            {{-- View all countries button --}}
-            <!-- <div class="country-slider-action">
+        {{-- View all countries button --}}
+        <!-- <div class="country-slider-action">
                 <a
                     href="{{ route('trademark.countries') }}"
                     class="country-slider-view-all"
@@ -146,8 +211,8 @@
                 </a>
             </div> -->
 
-        </div>
-    </section>
+    </div>
+</section>
 @endif
 
 
