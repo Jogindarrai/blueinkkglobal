@@ -396,7 +396,7 @@ class CountryPageForm
                                 TextInput::make('governing_law_heading')
                                     ->label('Heading')
                                     ->placeholder('Governing Law')
-                                    ->default('Governing Law')
+                                    ->default('')
                                     ->maxLength(255),
 
                                 RichEditor::make('governing_law_content')
@@ -423,7 +423,7 @@ class CountryPageForm
                                 TextInput::make('who_can_apply_heading')
                                     ->label('Heading')
                                     ->placeholder('Who Can Apply')
-                                    ->default('Who Can Apply')
+                                    ->default('')
                                     ->maxLength(255),
 
                                 RichEditor::make('who_can_apply_content')
@@ -489,7 +489,7 @@ class CountryPageForm
                         TextInput::make('documents_heading')
                             ->label('Section Heading')
                             ->placeholder('Documents Required')
-                            ->default('Documents Required')
+                            ->default('')
                             ->maxLength(255)
                             ->columnSpanFull(),
 
@@ -558,7 +558,7 @@ class CountryPageForm
                         TextInput::make('filing_process_heading')
                             ->label('Section Heading')
                             ->placeholder('Step-by-Step Filing Process')
-                            ->default('Step-by-Step Filing Process')
+                            ->default('')
                             ->maxLength(255)
                             ->columnSpanFull(),
 
@@ -632,7 +632,7 @@ class CountryPageForm
                                 TextInput::make('government_fees_heading')
                                     ->label('Section Heading')
                                     ->placeholder('Government Fees')
-                                    ->default('Government Fees')
+                                    ->default('')
                                     ->maxLength(255),
 
                                 Repeater::make('government_fees_items')
@@ -683,7 +683,7 @@ class CountryPageForm
                                 TextInput::make('registration_time_heading')
                                     ->label('Section Heading')
                                     ->placeholder('Time Period for Registration')
-                                    ->default('Time Period for Registration')
+                                    ->default('')
                                     ->maxLength(255),
 
                                 Repeater::make('registration_time_items')
@@ -753,7 +753,7 @@ class CountryPageForm
                                 TextInput::make('validity_renewal_heading')
                                     ->label('Section Heading')
                                     ->placeholder('Validity and Renewal')
-                                    ->default('Validity and Renewal')
+                                    ->default('')
                                     ->maxLength(255)
                                     ->columnSpanFull(),
 
@@ -821,7 +821,7 @@ class CountryPageForm
                         TextInput::make('refusal_heading')
                             ->label('Section Heading')
                             ->placeholder('Grounds for Refusal')
-                            ->default('Grounds for Refusal')
+                            ->default('')
                             ->maxLength(255)
                             ->columnSpanFull(),
 
@@ -977,13 +977,13 @@ class CountryPageForm
                                 TextInput::make('help_cta_button_text')
                                     ->label('Button Text')
                                     ->placeholder('Connect With Us')
-                                    ->default('Connect With Us')
+                                    ->default('')
                                     ->maxLength(100),
 
                                 TextInput::make('help_cta_button_url')
                                     ->label('Button URL')
                                     ->placeholder('#connect-with-us')
-                                    ->default('#connect-with-us')
+                                    ->default('')
                                     ->maxLength(500)
                                     ->columnSpanFull(),
                             ]),

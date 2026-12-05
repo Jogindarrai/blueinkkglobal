@@ -10,7 +10,7 @@
                 return false;
             }
             // Image-only or table-only editor content should also count as valid content.
-            if (preg_match('/<(img|table|iframe|video|audio)\b /i', $html)) {
+            if (preg_match('/<(img|table|iframe|video|audio)\b/i', $html)) {
                 return true;
             }
             $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
@@ -27,7 +27,7 @@
             fn($item) => filled($item['heading'] ?? null) || filled($item['value'] ?? null),
         );
         $validWhyRegisterItems = collect($country->why_register_items ?? [])
-            ->filter(fn($item) => filled($item['text'] ?? null))
+            ->filter(fn($item) => $hasRichContent($item['text'] ?? null))
             ->values();
         $hasWhyRegisterItems = $validWhyRegisterItems->isNotEmpty();
         $validDocumentItems = collect($country->documents_items ?? [])
@@ -35,27 +35,55 @@
             ->values();
         $hasDocumentItems = $validDocumentItems->isNotEmpty();
         $validFilingSteps = collect($country->filing_process_steps ?? [])
-            ->filter(fn($item) => filled($item['title'] ?? null) || filled($item['description'] ?? null))
+            ->filter(
+                fn($item) => filled($item['title'] ?? null) ||
+                    $hasRichContent($item['description'] ?? null),
+            )
             ->values();
         $hasFilingSteps = $validFilingSteps->isNotEmpty();
-        $hasGovernmentFees = collect($country->government_fees_items ?? [])->contains(
-            fn($item) => filled($item['label'] ?? null) ||
-                filled($item['amount'] ?? null) ||
-                filled($item['description'] ?? null),
-        );
+        $hasFilingProcessImage = filled($country->filing_process_image);
+        $hasFilingProcessSection = $hasFilingSteps || $hasFilingProcessImage;
+        $validGovernmentFees = collect($country->government_fees_items ?? [])
+            ->filter(
+                fn($item) => filled($item['label'] ?? null) ||
+                    filled($item['amount'] ?? null) ||
+                    $hasRichContent($item['description'] ?? null),
+            )
+            ->values();
+        $hasGovernmentFees = $validGovernmentFees->isNotEmpty();
         $hasRegistrationTimeItems = collect($country->registration_time_items ?? [])->contains(
             fn($item) => filled($item['duration'] ?? null) ||
                 filled($item['unit'] ?? null) ||
                 filled($item['label'] ?? null),
         );
-        $hasRenewalItems = collect($country->renewal_items ?? [])->contains(
-            fn($item) => filled($item['content'] ?? null),
-        );
+        $validRenewalItems = collect($country->renewal_items ?? [])
+            ->filter(fn($item) => $hasRichContent($item['content'] ?? null))
+            ->values();
+        $hasRenewalItems = $validRenewalItems->isNotEmpty();
+        $hasValiditySummary =
+            filled($country->validity_duration) ||
+            filled($country->validity_label);
+        $hasValidityRenewalSection = $hasValiditySummary || $hasRenewalItems;
         $validRefusalItems = collect($country->refusal_items ?? [])
             ->filter(fn($item) => $hasRichContent($item['content'] ?? null))
             ->values();
         $hasRefusalItems = $validRefusalItems->isNotEmpty();
-        $hasHelpItems = collect($country->help_items ?? [])->contains(fn($item) => filled($item['content'] ?? null));
+
+        $validHelpItems = collect($country->help_items ?? [])
+            ->filter(fn($item) => $hasRichContent($item['content'] ?? null))
+            ->values();
+        $hasHelpDescription = $hasRichContent($country->help_content);
+        $hasMainHelpContent =
+            $hasHelpDescription ||
+            $validHelpItems->isNotEmpty();
+        $hasHelpCta =
+            $hasRichContent($country->help_cta_content) ||
+            filled($country->help_cta_email);
+        $hasLegalDisclaimer = $hasRichContent($country->legal_disclaimer);
+        $hasHelpSection =
+            $hasMainHelpContent ||
+            $hasHelpCta ||
+            $hasLegalDisclaimer;
     @endphp
     {{-- ==================== HERO SECTION START ==================== --}}
     <section class="country-hero">
@@ -362,13 +390,7 @@
     @endif
     {{-- ================== DOCUMENTS SECTION END ================== --}}
     {{-- ============== FILING PROCESS SECTION START ============== --}}
-@if(
-    filled($country->filing_process_heading) ||
-    filled($country->filing_process_subheading) ||
-    filled($country->filing_steps_heading) ||
-    $hasFilingSteps ||
-    filled($country->filing_process_image)
-)
+@if($hasFilingProcessSection)
     <section class="filing-process-section">
         <div class="container">
             {{-- Main Heading and Subheading --}}
@@ -430,7 +452,7 @@
             @endif
 
             {{-- Single Image After All Filing Steps --}}
-            @if(filled($country->filing_process_image))
+            @if($hasFilingProcessImage)
                 <div class="filing-process-image">
                     <img
                         src="{{ asset('storage/' . ltrim($country->filing_process_image, '/')) }}"
@@ -462,8 +484,7 @@
                                     </h2>
                                 </div>
                                 <div class="fees-list">
-                                    @foreach ($country->government_fees_items as $fee)
-                                        @if (filled($fee['label'] ?? null) || filled($fee['amount'] ?? null))
+                                    @foreach ($validGovernmentFees as $fee)
                                             <div class="fee-item">
                                                 <div class="fee-item-content">
                                                     @if (filled($fee['label'] ?? null))
@@ -476,14 +497,13 @@
                                                             {{ $fee['amount'] }}
                                                         </strong>
                                                     @endif
-                                                    @if (filled($fee['description'] ?? null))
-                                                        <p>
-                                                            {{ $fee['description'] }}
-                                                        </p>
+                                                    @if ($hasRichContent($fee['description'] ?? null))
+                                                        <div class="fee-description country-rich-content">
+                                                            {!! $fee['description'] !!}
+                                                        </div>
                                                     @endif
                                                 </div>
                                             </div>
-                                        @endif
                                     @endforeach
                                 </div>
                             </div>
@@ -543,27 +563,23 @@
     @endif
     {{-- ============= FEES AND TIMELINE SECTION END ============= --}}
     {{-- ========== VALIDITY AND RENEWAL SECTION START ========== --}}
-    @if (filled($country->validity_renewal_heading) ||
-            filled($country->validity_duration) ||
-            filled($country->validity_unit) ||
-            filled($country->validity_label) ||
-            $hasRenewalItems)
+    @if ($hasValidityRenewalSection)
         <section class="validity-renewal-section">
             <div class="container">
                 <div class="validity-renewal-box">
                     <div class="row align-items-stretch g-4">
                         {{-- Validity Summary --}}
-                        <div class="col-lg-4">
-                            <div class="validity-summary h-100">
-                                <span class="validity-icon">
-                                    <i class="bi bi-arrow-repeat"></i>
-                                </span>
-                                @if (filled($country->validity_renewal_heading))
-                                    <h2>
-                                        {{ $country->validity_renewal_heading }}
-                                    </h2>
-                                @endif
-                                @if (filled($country->validity_duration) || filled($country->validity_unit) || filled($country->validity_label))
+                        @if ($hasValiditySummary)
+                            <div class="{{ $hasRenewalItems ? 'col-lg-4' : 'col-12' }}">
+                                <div class="validity-summary h-100">
+                                    <span class="validity-icon">
+                                        <i class="bi bi-arrow-repeat"></i>
+                                    </span>
+                                    @if (filled($country->validity_renewal_heading))
+                                        <h2>
+                                            {{ $country->validity_renewal_heading }}
+                                        </h2>
+                                    @endif
                                     <div class="validity-period">
                                         @if (filled($country->validity_duration))
                                             <strong>
@@ -583,24 +599,22 @@
                                             @endif
                                         </div>
                                     </div>
-                                @endif
+                                </div>
                             </div>
-                        </div>
+                        @endif
                         {{-- Renewal Details --}}
                         @if ($hasRenewalItems)
-                            <div class="col-lg-8">
+                            <div class="{{ $hasValiditySummary ? 'col-lg-8' : 'col-12' }}">
                                 <ul class="renewal-list">
-                                    @foreach ($country->renewal_items as $item)
-                                        @if (filled($item['content'] ?? null))
+                                    @foreach ($validRenewalItems as $item)
                                             <li>
                                                 <span class="renewal-check">
                                                     <i class="bi bi-check-lg"></i>
                                                 </span>
-                                                <p>
-                                                    {{ $item['content'] }}
-                                                </p>
+                                                <div class="renewal-item-content">
+                                                    {!! $item['content'] !!}
+                                                </div>
                                             </li>
-                                        @endif
                                     @endforeach
                                 </ul>
                             </div>
@@ -664,20 +678,6 @@
     @endif
     {{-- =============== ADDITIONAL CONTENT SECTION END =============== --}}
     {{-- ============== HELP AND LEGAL SECTION START ============== --}}
-    @php
-        $validHelpItems = collect($country->help_items ?? [])
-            ->filter(fn($item) => $hasRichContent($item['content'] ?? null))
-            ->values();
-        $hasHelpDescription = $hasRichContent($country->help_content);
-        $hasMainHelpContent = $hasHelpDescription || $validHelpItems->isNotEmpty();
-        // CTA heading alone does not display the CTA.
-        $hasHelpCta =
-            $hasRichContent($country->help_cta_content) ||
-            filled($country->help_cta_email) ||
-            filled($country->help_cta_button_text);
-        $hasLegalDisclaimer = $hasRichContent($country->legal_disclaimer);
-        $hasHelpSection = $hasMainHelpContent || $hasHelpCta || $hasLegalDisclaimer;
-    @endphp
     @if ($hasHelpSection)
         <section class="blueinkk-help-section">
             <div class="container">

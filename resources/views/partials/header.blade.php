@@ -122,28 +122,47 @@
 
                                 </div>
 {{-- =========================================================
-     FLAT COUNTRY MEGA MENU
+     FLAT COUNTRY MEGA MENU START
 ========================================================= --}}
 
 @php
     /*
     |--------------------------------------------------------------------------
-    | Prepare a Single Country List
+    | Prepare the Flat Country Mega Menu
     |--------------------------------------------------------------------------
-    | Combine all regions and popular destinations into one list.
-    | Duplicate countries are removed using their database ID.
+    | Positive menu-order values appear first.
+    | Zero, null and empty values appear afterwards.
     */
     $allMenuCountries = $countriesByRegion
         ->flatten(1)
         ->merge($popularCountries)
         ->unique('id')
-        ->sortBy('menu_order')
+        ->sort(function ($firstCountry, $secondCountry) {
+            $firstOrder = (int) ($firstCountry->menu_order ?? 0);
+            $secondOrder = (int) ($secondCountry->menu_order ?? 0);
+
+            $firstOrder = $firstOrder > 0
+                ? $firstOrder
+                : PHP_INT_MAX;
+
+            $secondOrder = $secondOrder > 0
+                ? $secondOrder
+                : PHP_INT_MAX;
+
+            if ($firstOrder === $secondOrder) {
+                return strcasecmp(
+                    $firstCountry->country_name,
+                    $secondCountry->country_name
+                );
+            }
+
+            return $firstOrder <=> $secondOrder;
+        })
         ->values();
 @endphp
 
 @if($allMenuCountries->isNotEmpty())
     <div class="row g-0">
-
         @foreach($allMenuCountries as $country)
             <div class="col-lg-3 col-md-6 col-12">
                 <a
@@ -152,7 +171,7 @@
                     ]) }}"
                     class="mega-link"
                 >
-                   {{-- Country flag or fallback icon --}}
+                    {{-- Country flag or fallback icon --}}
                     @if(filled($country->country_flag))
                         <span
                             class="fi fi-{{ strtolower($country->country_flag) }} mega-country-flag"
@@ -176,12 +195,12 @@
                 </a>
             </div>
         @endforeach
-
     </div>
 @endif
 
-{{-- ================ END FLAT COUNTRY MEGA MENU ================ --}}
-
+{{-- =========================================================
+     FLAT COUNTRY MEGA MENU END
+========================================================= --}}
                             </div>
                         </div>
                     </li>
