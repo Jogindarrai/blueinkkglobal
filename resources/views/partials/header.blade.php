@@ -107,7 +107,7 @@
                         <div class="dropdown-menu mega-menu">
                             <div class="container">
 
-                                <div class="mega-header">
+                                <!-- <div class="mega-header">
                                     <div>
                                         <span class="mega-eyebrow">GLOBAL TRADEMARK SERVICES</span>
                                         <h3>Trademark Registration by Country</h3>
@@ -120,24 +120,34 @@
                                         View All Countries →
                                     </a>
 
-                                </div>
+                                </div> -->
 {{-- =========================================================
-     FLAT COUNTRY MEGA MENU START
+     COMPACT COUNTRY MEGA MENU START
 ========================================================= --}}
 
 @php
     /*
     |--------------------------------------------------------------------------
-    | Prepare the Flat Country Mega Menu
+    | Prepare Complete Country List
     |--------------------------------------------------------------------------
-    | Positive menu-order values appear first.
-    | Zero, null and empty values appear afterwards.
+    | Combine regional and popular country collections.
+    | Remove duplicate countries using their database ID.
     */
     $allMenuCountries = $countriesByRegion
         ->flatten(1)
         ->merge($popularCountries)
         ->unique('id')
+        ->filter(function ($country) {
+            return (bool) $country->show_in_menu;
+        })
         ->sort(function ($firstCountry, $secondCountry) {
+            /*
+            |--------------------------------------------------------------------------
+            | Menu Order
+            |--------------------------------------------------------------------------
+            | Positive menu-order values appear first.
+            | Zero, null and empty values appear afterwards.
+            */
             $firstOrder = (int) ($firstCountry->menu_order ?? 0);
             $secondOrder = (int) ($secondCountry->menu_order ?? 0);
 
@@ -149,6 +159,11 @@
                 ? $secondOrder
                 : PHP_INT_MAX;
 
+            /*
+            |--------------------------------------------------------------------------
+            | Same Order: Sort Alphabetically
+            |--------------------------------------------------------------------------
+            */
             if ($firstOrder === $secondOrder) {
                 return strcasecmp(
                     $firstCountry->country_name,
@@ -159,47 +174,116 @@
             return $firstOrder <=> $secondOrder;
         })
         ->values();
+
+    /*
+    |--------------------------------------------------------------------------
+    | Prepare Featured Countries
+    |--------------------------------------------------------------------------
+    | Popular countries are displayed first.
+    | Remaining countries are added according to menu order.
+    | Only 20 countries are displayed inside the mega menu.
+    */
+    $featuredCountries = $allMenuCountries
+        ->filter(function ($country) {
+            return (bool) $country->is_popular_destination;
+        })
+        ->merge(
+            $allMenuCountries->filter(function ($country) {
+                return !(bool) $country->is_popular_destination;
+            })
+        )
+        ->unique('id')
+        ->take(20)
+        ->values();
 @endphp
 
-@if($allMenuCountries->isNotEmpty())
-    <div class="row g-0">
-        @foreach($allMenuCountries as $country)
-            <div class="col-lg-3 col-md-6 col-12">
-                <a
-                    href="{{ route('country.show', [
-                        'slug' => $country->slug,
-                    ]) }}"
-                    class="mega-link"
-                >
-                    {{-- Country flag or fallback icon --}}
-                    @if(filled($country->country_flag))
-                        <span
-                            class="fi fi-{{ strtolower($country->country_flag) }} mega-country-flag"
-                            role="img"
-                            aria-label="{{ $country->country_name }} flag"
-                        ></span>
-                    @else
-                        <span
-                            class="mega-country-flag-fallback"
-                            role="img"
-                            aria-label="{{ $country->country_name }} icon"
-                        >
-                            <i class="bi bi-globe2"></i>
-                        </span>
-                    @endif
+@if($featuredCountries->isNotEmpty())
 
-                    {{-- Country name --}}
-                    <span>
-                        {{ $country->country_name }}
-                    </span>
-                </a>
-            </div>
-        @endforeach
+    <div class="compact-country-menu">
+
+        {{-- =====================================================
+             MEGA MENU HEADER
+        ====================================================== --}}
+
+
+        {{-- =====================================================
+             FEATURED COUNTRY GRID
+        ====================================================== --}}
+        <div class="row g-0 country-menu-grid">
+
+            @foreach($featuredCountries as $country)
+
+                <div class="col-xl-3 col-lg-3 col-md-4 col-6">
+
+                    <a
+                        href="{{ route('country.show', [
+                            'slug' => $country->slug,
+                        ]) }}"
+                        class="mega-link"
+                    >
+
+                        {{-- Country flag --}}
+                        @if(filled($country->country_flag))
+
+                            <span
+                                class="fi fi-{{ strtolower($country->country_flag) }} mega-country-flag"
+                                role="img"
+                                aria-label="{{ $country->country_name }} flag"
+                            ></span>
+
+                        @else
+
+                            {{-- Fallback globe icon --}}
+                            <span
+                                class="mega-country-flag-fallback"
+                                role="img"
+                                aria-label="{{ $country->country_name }} icon"
+                            >
+                                <i class="bi bi-globe2"></i>
+                            </span>
+
+                        @endif
+
+                        {{-- Country name --}}
+                        <span class="mega-country-name">
+                            {{ $country->country_name }}
+                        </span>
+
+                    </a>
+
+                </div>
+
+            @endforeach
+
+        </div>
+
+        {{-- =====================================================
+             MEGA MENU FOOTER
+        ====================================================== --}}
+        <div class="country-menu-footer">
+
+            <span class="country-menu-count">
+                Explore trademark registration services across
+                {{ $allMenuCountries->count() }} countries.
+            </span>
+
+            <a
+                href="{{ url('/trademark-registration-countries') }}"
+                class="country-menu-browse-link"
+            >
+                <span>Browse All Countries</span>
+
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
     </div>
+
 @endif
 
 {{-- =========================================================
-     FLAT COUNTRY MEGA MENU END
+     COMPACT COUNTRY MEGA MENU END
 ========================================================= --}}
                             </div>
                         </div>
