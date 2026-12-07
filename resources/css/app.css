@@ -4510,17 +4510,17 @@ text-align:center;
     border-bottom: 1px solid var(--border);
 }
 
-.countries-hero::after {
+/* .countries-hero::after {
     content: "";
     position: absolute;
-    top: -60px;      /* pehle -150px tha */
-    right: -60px;    /* pehle -100px tha */
+    top: -60px;
+    right: -60px;
     width: 250px;
     height: 250px;
     background: var(--brand-light);
     border-radius: 50%;
     pointer-events: none;
-}
+} */
 
 .countries-hero .container {
     position: relative;
