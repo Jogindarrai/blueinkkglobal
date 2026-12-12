@@ -242,7 +242,7 @@ public function submit(Request $request): RedirectResponse
     | Email fail hone par bhi lead database mein save rahegi.
     */
     try {
-        Mail::to('jogindar.rw@gmail.com')
+        Mail::to('ipr@blueinkkglobal.com')
             ->send(new NewLeadNotification($lead));
     } catch (\Throwable $exception) {
         Log::error('New lead email could not be sent.', [

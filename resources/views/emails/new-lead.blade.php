@@ -94,14 +94,6 @@
                     </tr>
 
 
-                    <tr>
-                        <td style="padding: 12px; border-bottom: 1px solid #eeeeee; font-weight: bold;">
-                            Service
-                        </td>
-                        <td style="padding: 12px; border-bottom: 1px solid #eeeeee;">
-                            {{ $lead->service ?: 'N/A' }}
-                        </td>
-                    </tr>
 
                     {{--
 
